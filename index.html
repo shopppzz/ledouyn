@@ -55,7 +55,6 @@
     .pkg-tile-name { font-size: 13px; font-weight: 700; color: #f8fafc; line-height: 1.3; }
     .pkg-tile-price { font-size: 13px; font-weight: 800; color: #38bdf8; margin-top: 4px; }
     .pkg-tile-stock { font-size: 11px; color: #94a3b8; margin-top: 3px; }
-
     .qty-row { display: flex; align-items: center; gap: 8px; }
     .qty-row button { width: 42px; height: 40px; margin: 0; padding: 0; font-size: 18px; flex-shrink: 0; }
     .qty-row input { text-align: center; font-weight: 800; font-size: 15px; height: 40px; margin: 0; }
@@ -196,6 +195,7 @@
       <button id="tabBtn_top" class="tab-btn" onclick="switchTab('top')">🏆 Bảng Xếp Hạng Đua Top</button>
       <button id="tabBtn_admin" class="tab-btn" style="display:none;" onclick="switchTab('admin')">Quản lý Admin</button>
     </div>
+
     <div id="tabPanel_buy">
       <div class="card">
         <h2>⚡ Mua Mã Key Tự Động</h2>
@@ -507,8 +507,6 @@
   let adminKeysCache = { pkg: [], bulk: [], ctv: [] };
   let stockCounts = { pkg: {}, bulk: 0, ctv: 0 };
   let isPurchasing = false;
-
-  // Chuẩn hóa mọi giá trị tiền/số về số nguyên an toàn (tránh chuỗi "5.000", "5.000đ" hoặc NaN)
   function toSafeNumber(val, fallback = 0) {
     if (typeof val === "number") return Number.isFinite(val) ? Math.trunc(val) : fallback;
     if (val === null || val === undefined) return fallback;
@@ -793,7 +791,6 @@
     renderProductGrid();
     renderAdminProductSelect();
   }
-
   function renderProductGrid() {
     const grid = document.getElementById("pkgGridContainer");
     if (!productsCache.length) {
@@ -856,7 +853,6 @@
     setBuyButtonsBusy(true);
 
     try {
-      // Đọc lại số dư mới nhất từ DB để tránh state cũ
       const latestBalSnap = await get(ref(db, PATH_USERS + "/" + currentUser.uid + "/balance"));
       const latestBalance = latestBalSnap.exists() ? toSafeNumber(latestBalSnap.val(), 0) : toSafeNumber(currentBalance, 0);
       currentBalance = latestBalance;
@@ -879,13 +875,18 @@
       const pickedItems = availableItems.slice(0, safeQty);
       const pickedCodes = pickedItems.map(function (k) { return k.code; });
 
-      const txResult = await runTransaction(ref(db, PATH_USERS + "/" + currentUser.uid + "/balance"), function (bal) {
-        const cur = toSafeNumber(bal, 0);
-        if (cur < totalCost) return;
-        return cur - totalCost;
-      });
+      const txResult = await runTransaction(
+        ref(db, PATH_USERS + "/" + currentUser.uid + "/balance"),
+        function (bal) {
+          if (bal === null) return bal;
+          const cur = toSafeNumber(bal, 0);
+          if (cur < totalCost) return;
+          return cur - totalCost;
+        },
+        { applyLocally: false }
+      );
       if (!txResult.committed) {
-        return showErr("Số dư không đủ để hoàn tất giao dịch.", feedbackId);
+        return showErr("Số dư không đủ hoặc giao dịch bị gián đoạn, vui lòng thử lại.", feedbackId);
       }
 
       for (const item of pickedItems) {
@@ -931,6 +932,7 @@
     if (qty < 1) return showErr("Vui lòng nhập số lượng hợp lệ.", "ctvBuyFeedback");
     await executePurchase({ productId: CTV_PRODUCT_ID, productName: "Key CTV (330đ)", unitPrice: CTV_UNIT_PRICE, qty: qty, feedbackId: "ctvBuyFeedback" });
   };
+
   async function loadUserOrdersAndStats() {
     const ordSnap = await get(ref(db, PATH_ORDERS));
     const allOrders = snapToArray(ordSnap);
@@ -969,7 +971,6 @@
       return `<div class="rank-row"><div><span style="margin-right:6px;">${medal}</span><span class="rank-buyer">${escapeHtml(u.username)}</span></div><div style="text-align:right;"><div style="color:#facc15; font-weight:800;">${formatMoney(u.totalSpent)}</div><div style="font-size:11px; color:#94a3b8;">${u.totalKeys} key</div></div></div>`;
     }).join("");
   }
-
   async function loadBalanceHistory() {
     if (!currentUser) return;
     const snap = await get(ref(db, PATH_BALANCE_LOGS + "/" + currentUser.uid));
