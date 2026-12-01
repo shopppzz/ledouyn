@@ -48,6 +48,7 @@
     .tabs-bar::-webkit-scrollbar { display: none; }
     .tab-btn { background: none; border: none; color: #94a3b8; font-size: 13.5px; font-weight: 700; padding: 6px 2px; margin: 0; width: auto; white-space: nowrap; border-radius: 0; border-bottom: 2px solid transparent; }
     .tab-btn.active { color: #38bdf8; border-bottom-color: #38bdf8; }
+
     .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (max-width: 380px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
     .pkg-tile { background: #191e2c; border: 1.5px solid #2a3146; border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer; transition: 0.15s; }
@@ -58,7 +59,6 @@
     .qty-row { display: flex; align-items: center; gap: 8px; }
     .qty-row button { width: 42px; height: 40px; margin: 0; padding: 0; font-size: 18px; flex-shrink: 0; }
     .qty-row input { text-align: center; font-weight: 800; font-size: 15px; height: 40px; margin: 0; }
-
     .msg { padding: 10px; border-radius: 10px; background: #14532d; color: #dcfce7; margin-top: 8px; display: none; font-size: 13px; }
     .err { padding: 10px; border-radius: 10px; background: #7f1d1d; color: #fee2e2; margin-top: 8px; display: none; font-size: 13px; }
     .item { background: #0c0f17; border: 1px solid #22283a; border-radius: 10px; padding: 12px; margin-top: 8px; }
@@ -81,7 +81,7 @@
     .modal-key-box { background: #06080d; border: 1px dashed #4ade80; border-radius: 10px; padding: 12px; color: #4ade80; font-family: monospace; font-size: 13.5px; font-weight: 700; word-break: break-all; white-space: pre-line; line-height: 1.55; max-height: 230px; overflow-y: auto; margin: 10px 0; }
     .ctv-chip { display: inline-flex; align-items: center; gap: 6px; background: #131722; border: 1px solid #2a3146; border-radius: 999px; padding: 4px 10px; margin: 4px 4px 0 0; font-size: 12px; }
 
-    /* BXH Đua Top - Giao diện chuẩn mẫu */
+    /* BXH Nạp Tiền */
     .bxh-cycle-bar { font-size: 12.5px; color: #9ca3af; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; line-height: 1.4; }
     .bxh-dot { width: 8px; height: 8px; background-color: #22c55e; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .bxh-filter-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -239,9 +239,10 @@
       <button id="tabBtn_buy" class="tab-btn active" onclick="switchTab('buy')">⚡ Mua Key Mới</button>
       <button id="tabBtn_keys" class="tab-btn" onclick="switchTab('keys')">📋 Danh Sách Key Của Tôi</button>
       <button id="tabBtn_history" class="tab-btn" onclick="switchTab('history')">🕒 Lịch Sử Biến Động Số Dư</button>
-      <button id="tabBtn_top" class="tab-btn" onclick="switchTab('top')">🏆 Bảng Xếp Hạng Đua Top</button>
+      <button id="tabBtn_top" class="tab-btn" onclick="switchTab('top')">🏆 BXH Nạp Tiền</button>
       <button id="tabBtn_admin" class="tab-btn" style="display:none;" onclick="switchTab('admin')">Quản lý Admin</button>
     </div>
+
     <div id="tabPanel_buy">
       <div class="card">
         <h2>⚡ Mua Mã Key Tự Động</h2>
@@ -313,7 +314,7 @@
 
     <div id="tabPanel_top" style="display:none;">
       <div class="card">
-        <h2>🏆 Bảng Xếp Hạng Đua Top (Reset Thứ 2 Hàng Tuần)</h2>
+        <h2>🏆 Bảng Xếp Hạng Nạp Tiền (Reset Thứ 2 Hàng Tuần)</h2>
         <div class="bxh-cycle-bar">
           <span class="bxh-dot"></span>
           <span id="bxhCycleText">Chu kỳ tính: Đang tải...</span>
@@ -332,34 +333,34 @@
 
         <div class="my-rank-card">
           <div class="my-rank-top">
-            <div class="my-rank-badge">🎖️</div>
+            <div class="my-rank-badge">💳</div>
             <div>
-              <div class="my-rank-label">THỨ HẠNG CỦA BẠN</div>
+              <div class="my-rank-label">THỨ HẠNG NẠP CỦA BẠN</div>
               <div class="my-rank-value" id="bxhMyRank">Hạng #--</div>
             </div>
           </div>
           <div class="my-rank-stats">
             <div>
-              <div class="bxh-stat-title">TỔNG MUA KỲ NÀY</div>
+              <div class="bxh-stat-title">TỔNG NẠP KỲ NÀY</div>
               <div class="bxh-stat-money" id="bxhMyTotal">0đ</div>
             </div>
             <div>
-              <div class="bxh-stat-title">SỐ LẦN GIAO DỊCH / KEY</div>
-              <div class="bxh-stat-count" id="bxhMyCount">0 lần (0 key)</div>
+              <div class="bxh-stat-title">SỐ LẦN NẠP</div>
+              <div class="bxh-stat-count" id="bxhMyCount">0 lần nạp</div>
             </div>
           </div>
         </div>
 
         <div id="bxhTop3Container"></div>
 
-        <h3 style="margin:14px 0 8px;">🎖️ Bảng Xếp Hạng Chi Tiết</h3>
+        <h3 style="margin:14px 0 8px;">🎖️ Bảng Xếp Hạng Nạp Tiền Chi Tiết</h3>
         <div class="detail-table-box">
           <div class="detail-header">
             <div>HẠNG</div>
             <div>THÀNH VIÊN / CTV</div>
-            <div style="text-align: right;">TỔNG TIỀN</div>
+            <div style="text-align: right;">TỔNG NẠP</div>
           </div>
-          <div id="bxhDetailList"><div style="padding:14px; text-align:center; color:#94a3b8;">Đang tải bảng xếp hạng...</div></div>
+          <div id="bxhDetailList"><div style="padding:14px; text-align:center; color:#94a3b8;">Đang tải bảng xếp hạng nạp tiền...</div></div>
         </div>
       </div>
     </div>
@@ -404,13 +405,13 @@
         </div>
 
         <div class="item" style="border-color:#38bdf8;">
-          <h3 style="color:#38bdf8;">Quản lý số dư, trạng thái BAN & người dùng</h3>
+          <h3 style="color:#38bdf8;">Quản lý số dư (cập nhật BXH nạp), BAN & người dùng</h3>
           <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">Nhập tên tài khoản, Email hoặc UID người cần xử lý:</div>
           <input id="targetUserInput" type="text" placeholder="VD: tenkhach hoặc khach@tdat.key" />
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">Nhập số tiền cộng (VNĐ):</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">Nhập số tiền nạp / cộng (VNĐ):</div>
           <input id="addAmountInput" type="number" step="1" placeholder="VD: 50000" />
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="green" style="margin:0; flex:1;" onclick="adminAddBalance()">Cộng số dư</button>
+            <button class="green" style="margin:0; flex:1;" onclick="adminAddBalance()">Cộng số dư & BXH nạp</button>
             <button class="dark" style="margin:0; flex:1;" onclick="adminResetBalance()">Xóa số dư (0đ)</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
@@ -602,7 +603,7 @@
   const PATH_BXH_WEEKLY = "td_bxh_weekly";
   const PATH_BXH_ALL = "td_bxh_alltime";
 
-  const CACHE_TTL_MS = 3 * 60 * 1000; // Cache 3 phút chống Quota exceeded
+  const CACHE_TTL_MS = 3 * 60 * 1000;
   const LS_KEY_BXH_PREFIX = "ledouyn67_cache_bxh_";
   const LS_KEY_ORDERS_PREFIX = "ledouyn67_cache_orders_";
 
@@ -637,12 +638,11 @@
     return Number.isFinite(parsed) ? Math.trunc(parsed) : fallback;
   }
 
-  // Tính chu kỳ tuần GMT+7 (Thứ 2 00:00:00 -> Chủ Nhật 23:59:59)
   function getWeekInfoGMT7(offsetWeeks = 0) {
     const GMT7_OFFSET = 7 * 60 * 60 * 1000;
     const nowUtc = Date.now();
     const gmt7Now = new Date(nowUtc + GMT7_OFFSET);
-    const day = gmt7Now.getUTCDay(); // 0 = CN, 1 = T2 ... 6 = T7
+    const day = gmt7Now.getUTCDay();
     const diffToMonday = (day === 0 ? -6 : 1) - day + offsetWeeks * 7;
 
     const monGmt7 = new Date(Date.UTC(
@@ -966,7 +966,6 @@
     switchTab("buy");
   }
 
-  // Đồng bộ số đếm từ td_keys sang td_stock_counts (chỉ chạy khi chưa có node đếm hoặc admin bấm đồng bộ)
   window.syncStockCountsFromKeys = async function (showAlert = false) {
     const keysSnap = await get(ref(db, PATH_KEYS));
     const allKeys = snapToArray(keysSnap);
@@ -999,7 +998,6 @@
     renderAdminProductSelect();
   }
 
-  // Chỉ đọc gói hàng + node đếm siêu nhẹ td_stock_counts (không tải cả kho td_keys)
   async function loadProductsAndStocks() {
     const [prodSnap, countSnap] = await Promise.all([
       get(ref(db, PATH_PRODUCTS)),
@@ -1075,7 +1073,8 @@
     });
   }
 
-  async function recordLeaderboardProgress(uid, username, isBanned, totalCost, qty) {
+  // Ghi nhận điểm BXH Nạp Tiền (chỉ gọi khi nạp tiền, tự động tách theo weekId Thứ 2 hàng tuần)
+  async function recordDepositLeaderboard(uid, username, isBanned, depositAmount) {
     const weekInfo = getWeekInfoGMT7(0);
     const paths = [
       `${PATH_BXH_WEEKLY}/${weekInfo.weekId}/${uid}`,
@@ -1083,18 +1082,18 @@
     ];
     for (const p of paths) {
       await runTransaction(ref(db, p), function (cur) {
-        const prev = cur || { uid, username, total: 0, count: 0, keys: 0, isBanned: Boolean(isBanned) };
+        const prev = cur || { uid, username, total: 0, count: 0, isBanned: Boolean(isBanned) };
         return {
           uid,
           username,
-          total: toSafeNumber(prev.total, 0) + totalCost,
+          total: toSafeNumber(prev.total, 0) + toSafeNumber(depositAmount, 0),
           count: toSafeNumber(prev.count, 0) + 1,
-          keys: toSafeNumber(prev.keys, 0) + qty,
           isBanned: Boolean(isBanned),
           updatedAt: Date.now()
         };
       });
     }
+    invalidateBxhAndOrdersCache();
   }
 
   async function executePurchase({ productId, productName, unitPrice, qty, feedbackId }) {
@@ -1121,7 +1120,6 @@
         return showErr("Số dư không đủ (" + formatMoney(latestBalance) + " / " + formatMoney(totalCost) + ").", feedbackId);
       }
 
-      // Chỉ query đúng các key thuộc productId đang mua thay vì tải toàn bộ kho td_keys
       const pkgKeysQuery = query(ref(db, PATH_KEYS), orderByChild("productId"), equalTo(productId));
       const keysSnap = await get(pkgKeysQuery);
       const now = Date.now();
@@ -1153,7 +1151,6 @@
         return showErr("Số dư không đủ hoặc giao dịch bị gián đoạn, vui lòng thử lại.", feedbackId);
       }
 
-      // Đánh dấu đã bán trên các key được chọn (multi-path update 1 lần thay vì lặp N lần)
       const soldUpdates = {};
       const soldAtMs = Date.now();
       for (const item of pickedItems) {
@@ -1163,7 +1160,6 @@
       }
       await update(ref(db), soldUpdates);
 
-      // Giảm đếm tồn kho & cập nhật thống kê cá nhân + BXH Tuần
       await adjustStockCount(productId, -safeQty);
       await runTransaction(ref(db, PATH_USERS + "/" + currentUser.uid), function (u) {
         if (!u) return u;
@@ -1171,7 +1167,6 @@
         u.totalKeys = toSafeNumber(u.totalKeys, 0) + safeQty;
         return u;
       });
-      await recordLeaderboardProgress(currentUser.uid, currentDisplayName, currentIsBanned, totalCost, safeQty);
 
       const joinedKeys = pickedCodes.join("\n");
       const nowMs = Date.now();
@@ -1212,7 +1207,7 @@
     if (qty < 1) return showErr("Vui lòng nhập số lượng hợp lệ.", "ctvBuyFeedback");
     await executePurchase({ productId: CTV_PRODUCT_ID, productName: "Key CTV (330đ)", unitPrice: CTV_UNIT_PRICE, qty: qty, feedbackId: "ctvBuyFeedback" });
   };
-  // Tải danh sách key của riêng user (tối đa 40 đơn gần nhất + cache 3 phút)
+
   async function loadUserOrders(forceRefresh = false) {
     if (!currentUser) return;
     const cacheKey = LS_KEY_ORDERS_PREFIX + currentUser.uid;
@@ -1249,7 +1244,6 @@
 
   window.forceRefreshBalanceLogs = function () { loadBalanceHistory(); };
 
-  // BXH Đua Top tự động reset theo tuần (Thứ 2 - Chủ Nhật GMT+7) + Cache 3 phút
   async function loadLeaderboard(forceRefresh = false) {
     const cycleSelect = document.getElementById("bxhCycleSelect");
     const cycle = cycleSelect ? cycleSelect.value : "this_week";
@@ -1283,8 +1277,8 @@
 
   window.onChangeBxhCycle = function () { loadLeaderboard(false); };
   window.forceRefreshLeaderboard = function () { loadLeaderboard(true); };
+
   function renderLeaderboardUI(list) {
-    // 1. Thẻ Thứ Hạng Của Bạn
     const myIndex = currentUser
       ? list.findIndex(function (u) { return u.uid === currentUser.uid || u.id === currentUser.uid; })
       : -1;
@@ -1293,14 +1287,13 @@
       const me = list[myIndex];
       document.getElementById("bxhMyRank").textContent = "Hạng #" + (myIndex + 1);
       document.getElementById("bxhMyTotal").textContent = formatMoney(me.total);
-      document.getElementById("bxhMyCount").textContent = `${toSafeNumber(me.count, 0)} lần (${toSafeNumber(me.keys, 0)} key)`;
+      document.getElementById("bxhMyCount").textContent = `${toSafeNumber(me.count, 0)} lần nạp`;
     } else {
       document.getElementById("bxhMyRank").textContent = currentUser ? "Chưa có hạng" : "Chưa đăng nhập";
       document.getElementById("bxhMyTotal").textContent = "0đ";
-      document.getElementById("bxhMyCount").textContent = "0 lần (0 key)";
+      document.getElementById("bxhMyCount").textContent = "0 lần nạp";
     }
 
-    // 2. Top 3 Vàng / Bạc / Đồng
     const topConfigs = [
       { cls: "top-1", medal: "🥇", label: "TOP 1 VÀNG" },
       { cls: "top-2", medal: "🥈", label: "TOP 2 BẠC" },
@@ -1318,16 +1311,15 @@
           <div class="top-pill">${cfg.label}</div>
           <div class="top-username">@${escapeHtml(u.username || "Ẩn danh")}</div>
           <div class="top-amount">${formatMoney(u.total)}</div>
-          <div class="top-sub">${toSafeNumber(u.count, 0)} lần giao dịch • ${toSafeNumber(u.keys, 0)} key</div>
+          <div class="top-sub">${toSafeNumber(u.count, 0)} lần nạp</div>
         </div>
       `;
     }
     document.getElementById("bxhTop3Container").innerHTML = top3Html;
 
-    // 3. Bảng chi tiết
     const detailEl = document.getElementById("bxhDetailList");
     if (!list.length) {
-      detailEl.innerHTML = "<div style='padding:16px; text-align:center; color:#94a3b8; font-size:13px;'>Chưa có dữ liệu đua top kỳ này.</div>";
+      detailEl.innerHTML = "<div style='padding:16px; text-align:center; color:#94a3b8; font-size:13px;'>Chưa có dữ liệu nạp tiền kỳ này.</div>";
       return;
     }
 
@@ -1348,7 +1340,6 @@
       `;
     }).join("");
   }
-
   async function findUserDocByIdentifier(identifier) {
     const raw = String(identifier || "").trim();
     if (!raw) return null;
@@ -1409,20 +1400,27 @@
     invalidateBxhAndOrdersCache();
     showMsg((banned ? "Đã khóa (BAN) " : "Đã mở khóa ") + (userObj.data.username || userObj.data.email), "adminBalFeedback");
   };
+
   window.adminAddBalance = async function () {
     if (!isAdmin()) return; clearInlineFeedbacks();
     const amount = toSafeNumber(document.getElementById("addAmountInput").value, 0);
-    if (!amount || amount <= 0) return showErr("Số tiền cộng phải lớn hơn 0.", "adminBalFeedback");
+    if (!amount || amount <= 0) return showErr("Số tiền nạp phải lớn hơn 0.", "adminBalFeedback");
     const userObj = await findUserDocByIdentifier(document.getElementById("targetUserInput").value);
     if (!userObj) return showErr("Không tìm thấy người dùng.", "adminBalFeedback");
+
+    const uname = userObj.data.username || getCleanUsername("", userObj.data.email);
+    const banned = Boolean(userObj.data.isBanned);
+
     await update(ref(db, userObj.path), {
       balance: toSafeNumber(userObj.data.balance, 0) + amount,
       totalDeposited: toSafeNumber(userObj.data.totalDeposited, 0) + amount
     });
     await push(ref(db, PATH_BALANCE_LOGS + "/" + userObj.id), {
-      uid: userObj.id, amount: amount, reason: "Admin cộng số dư", createdAt: Date.now()
+      uid: userObj.id, amount: amount, reason: "Nạp tiền vào tài khoản", createdAt: Date.now()
     });
-    showMsg("Đã cộng " + formatMoney(amount) + " cho " + (userObj.data.username || userObj.data.email), "adminBalFeedback");
+    await recordDepositLeaderboard(userObj.id, uname, banned, amount);
+
+    showMsg("Đã cộng " + formatMoney(amount) + " và cập nhật BXH nạp cho " + uname, "adminBalFeedback");
     if (currentUser && userObj.id === currentUser.uid) await loadUserProfile(currentUser);
   };
 
