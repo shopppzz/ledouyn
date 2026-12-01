@@ -28,6 +28,7 @@
     .profile-name { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .role-badge { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
     .ctv-badge { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .ban-badge-top { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45); font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
     .profile-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
     .header-btns { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
     .header-btns::-webkit-scrollbar { display: none; }
@@ -47,7 +48,6 @@
     .tabs-bar::-webkit-scrollbar { display: none; }
     .tab-btn { background: none; border: none; color: #94a3b8; font-size: 13.5px; font-weight: 700; padding: 6px 2px; margin: 0; width: auto; white-space: nowrap; border-radius: 0; border-bottom: 2px solid transparent; }
     .tab-btn.active { color: #38bdf8; border-bottom-color: #38bdf8; }
-
     .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (max-width: 380px) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
     .pkg-tile { background: #191e2c; border: 1.5px solid #2a3146; border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer; transition: 0.15s; }
@@ -79,10 +79,55 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
     .modal-card { width: 100%; max-width: 460px; background: #131722; border: 1px solid #38bdf8; border-radius: 14px; padding: 16px; }
     .modal-key-box { background: #06080d; border: 1px dashed #4ade80; border-radius: 10px; padding: 12px; color: #4ade80; font-family: monospace; font-size: 13.5px; font-weight: 700; word-break: break-all; white-space: pre-line; line-height: 1.55; max-height: 230px; overflow-y: auto; margin: 10px 0; }
-    .rank-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; border-bottom: 1px solid #22283a; font-size: 13.5px; }
-    .rank-row:last-child { border-bottom: none; }
-    .rank-buyer { font-weight: 700; color: #f8fafc; word-break: break-all; }
     .ctv-chip { display: inline-flex; align-items: center; gap: 6px; background: #131722; border: 1px solid #2a3146; border-radius: 999px; padding: 4px 10px; margin: 4px 4px 0 0; font-size: 12px; }
+
+    /* BXH Đua Top - Giao diện chuẩn mẫu */
+    .bxh-cycle-bar { font-size: 12.5px; color: #9ca3af; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; line-height: 1.4; }
+    .bxh-dot { width: 8px; height: 8px; background-color: #22c55e; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .bxh-filter-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .bxh-select { background: #0c0f17; color: #fff; border: 1px solid #2a3146; padding: 8px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; flex: 1; margin: 0; }
+    .bxh-btn-refresh { background: #1e2433; color: #e5e7eb; border: 1px solid #2e364d; padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; width: auto; margin: 0 0 14px; }
+    .my-rank-card { background: linear-gradient(145deg, #101522, #161d2e); border: 1px solid #28324a; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .my-rank-top { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #22293b; margin-bottom: 10px; }
+    .my-rank-badge { background: #22293a; padding: 8px 10px; border-radius: 10px; font-size: 18px; }
+    .my-rank-label { font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+    .my-rank-value { font-size: 19px; font-weight: 800; color: #fff; margin-top: 2px; }
+    .my-rank-stats { display: flex; justify-content: space-between; }
+    .bxh-stat-title { font-size: 11px; color: #9ca3af; margin-bottom: 4px; font-weight: 700; }
+    .bxh-stat-money { font-size: 17px; font-weight: 800; color: #34d399; }
+    .bxh-stat-count { font-size: 17px; font-weight: 800; color: #f472b6; text-align: right; }
+
+    .top-card { border-radius: 14px; padding: 18px 14px; text-align: center; margin-bottom: 10px; background: #0f1219; }
+    .top-1 { border: 1px solid #856404; background: radial-gradient(circle at top, rgba(250, 204, 21, 0.14), #0f1219 72%); }
+    .top-2 { border: 1px solid #4b5563; background: radial-gradient(circle at top, rgba(156, 163, 175, 0.14), #0f1219 72%); }
+    .top-3 { border: 1px solid #7c2d12; background: radial-gradient(circle at top, rgba(217, 119, 6, 0.14), #0f1219 72%); }
+    .top-medal { font-size: 26px; margin-bottom: 6px; }
+    .top-pill { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .top-1 .top-pill { background: rgba(250, 204, 21, 0.16); color: #facc15; }
+    .top-2 .top-pill { background: rgba(156, 163, 175, 0.16); color: #d1d5db; }
+    .top-3 .top-pill { background: rgba(217, 119, 6, 0.16); color: #fb923c; }
+    .top-username { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .top-amount { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+    .top-1 .top-amount { color: #facc15; }
+    .top-2 .top-amount { color: #e5e7eb; }
+    .top-3 .top-amount { color: #fb923c; }
+    .top-sub { font-size: 12px; color: #9ca3af; }
+
+    .detail-table-box { background: #0c0f17; border: 1px solid #22283a; border-radius: 12px; overflow: hidden; margin-top: 8px; }
+    .detail-header, .detail-row { display: grid; grid-template-columns: 68px 1fr 115px; padding: 11px 12px; align-items: center; font-size: 13px; }
+    .detail-header { background: #161b26; color: #9ca3af; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .detail-row { border-top: 1px solid #1c2232; }
+    .detail-row.is-me { background: rgba(56, 189, 248, 0.1); }
+    .rank-col { font-weight: 800; color: #9ca3af; }
+    .rank-1 { color: #facc15; }
+    .rank-2 { color: #d1d5db; }
+    .rank-3 { color: #fb923c; }
+    .user-col { font-weight: 600; display: flex; align-items: center; gap: 6px; min-width: 0; word-break: break-all; }
+    .ban-tag { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45); font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }
+    .money-col { text-align: right; font-weight: 800; color: #34d399; }
+    .money-top1 { color: #facc15; }
+    .money-top2 { color: #e5e7eb; }
+    .money-top3 { color: #fb923c; }
   </style>
 </head>
 <body>
@@ -148,6 +193,7 @@
     <button onclick="loginUser()">Đăng nhập</button>
     <div id="authFeedback" class="err"></div>
   </div>
+
   <div id="shopArea">
     <div class="card">
       <div class="profile-top">
@@ -157,6 +203,7 @@
             <span id="profileDisplayName">Khách</span>
             <span id="profileRoleBadge" class="role-badge">Chưa đăng nhập</span>
             <span id="profileCtvBadge" class="ctv-badge" style="display:none;">CTV</span>
+            <span id="profileBanBadge" class="ban-badge-top" style="display:none;">BAN</span>
           </div>
           <div id="profileEmailSub" class="profile-sub">ADMIN LÀ LEDOUYN67 • Xem gói key tự do • Đăng nhập để mua hoặc quản lý</div>
         </div>
@@ -195,7 +242,6 @@
       <button id="tabBtn_top" class="tab-btn" onclick="switchTab('top')">🏆 Bảng Xếp Hạng Đua Top</button>
       <button id="tabBtn_admin" class="tab-btn" style="display:none;" onclick="switchTab('admin')">Quản lý Admin</button>
     </div>
-
     <div id="tabPanel_buy">
       <div class="card">
         <h2>⚡ Mua Mã Key Tự Động</h2>
@@ -244,27 +290,79 @@
         <div id="ctvBuyFeedback" class="err"></div>
       </div>
     </div>
+
     <div id="tabPanel_keys" style="display:none;">
       <div class="card">
-        <h2>📋 Danh Sách Key Của Tôi</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="margin:0;">📋 Danh Sách Key Của Tôi</h2>
+          <button class="dark" style="width:auto; margin:0; padding:6px 10px; font-size:12px;" onclick="forceRefreshUserOrders()">🔄 Làm mới</button>
+        </div>
         <div id="ordersList">Vui lòng đăng nhập để xem key đã mua.</div>
       </div>
     </div>
 
     <div id="tabPanel_history" style="display:none;">
       <div class="card">
-        <h2>🕒 Lịch Sử Biến Động Số Dư</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 style="margin:0;">🕒 Lịch Sử Biến Động Số Dư</h2>
+          <button class="dark" style="width:auto; margin:0; padding:6px 10px; font-size:12px;" onclick="forceRefreshBalanceLogs()">🔄 Làm mới</button>
+        </div>
         <div id="balanceHistoryList">Vui lòng đăng nhập để xem lịch sử biến động số dư.</div>
       </div>
     </div>
 
     <div id="tabPanel_top" style="display:none;">
       <div class="card">
-        <h2>🏆 Bảng Xếp Hạng Đua Top Mua Key</h2>
-        <div id="leaderboardList">Đang tải bảng xếp hạng...</div>
+        <h2>🏆 Bảng Xếp Hạng Đua Top (Reset Thứ 2 Hàng Tuần)</h2>
+        <div class="bxh-cycle-bar">
+          <span class="bxh-dot"></span>
+          <span id="bxhCycleText">Chu kỳ tính: Đang tải...</span>
+        </div>
+
+        <div class="bxh-filter-row">
+          <span style="font-size: 13px; color: #9ca3af; white-space:nowrap;">Lọc Kỳ:</span>
+          <select id="bxhCycleSelect" class="bxh-select" onchange="onChangeBxhCycle()">
+            <option value="this_week">📅 Tuần Này (T2 - CN)</option>
+            <option value="last_week">📅 Tuần Trước</option>
+            <option value="all_time">🏆 Tất Cả Thời Gian</option>
+          </select>
+        </div>
+
+        <button class="bxh-btn-refresh" onclick="forceRefreshLeaderboard()">🔄 Làm Mới BXH</button>
+
+        <div class="my-rank-card">
+          <div class="my-rank-top">
+            <div class="my-rank-badge">🎖️</div>
+            <div>
+              <div class="my-rank-label">THỨ HẠNG CỦA BẠN</div>
+              <div class="my-rank-value" id="bxhMyRank">Hạng #--</div>
+            </div>
+          </div>
+          <div class="my-rank-stats">
+            <div>
+              <div class="bxh-stat-title">TỔNG MUA KỲ NÀY</div>
+              <div class="bxh-stat-money" id="bxhMyTotal">0đ</div>
+            </div>
+            <div>
+              <div class="bxh-stat-title">SỐ LẦN GIAO DỊCH / KEY</div>
+              <div class="bxh-stat-count" id="bxhMyCount">0 lần (0 key)</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bxhTop3Container"></div>
+
+        <h3 style="margin:14px 0 8px;">🎖️ Bảng Xếp Hạng Chi Tiết</h3>
+        <div class="detail-table-box">
+          <div class="detail-header">
+            <div>HẠNG</div>
+            <div>THÀNH VIÊN / CTV</div>
+            <div style="text-align: right;">TỔNG TIỀN</div>
+          </div>
+          <div id="bxhDetailList"><div style="padding:14px; text-align:center; color:#94a3b8;">Đang tải bảng xếp hạng...</div></div>
+        </div>
       </div>
     </div>
-
     <div id="tabPanel_admin" style="display:none;">
       <div class="card">
         <h2>Quản lý Admin • ADMIN LÀ LEDOUYN67</h2>
@@ -306,7 +404,7 @@
         </div>
 
         <div class="item" style="border-color:#38bdf8;">
-          <h3 style="color:#38bdf8;">Quản lý số dư & người dùng</h3>
+          <h3 style="color:#38bdf8;">Quản lý số dư, trạng thái BAN & người dùng</h3>
           <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">Nhập tên tài khoản, Email hoặc UID người cần xử lý:</div>
           <input id="targetUserInput" type="text" placeholder="VD: tenkhach hoặc khach@tdat.key" />
           <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">Nhập số tiền cộng (VNĐ):</div>
@@ -314,6 +412,10 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="green" style="margin:0; flex:1;" onclick="adminAddBalance()">Cộng số dư</button>
             <button class="dark" style="margin:0; flex:1;" onclick="adminResetBalance()">Xóa số dư (0đ)</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <button class="amber" style="margin:0; flex:1;" onclick="adminSetBanStatus(true)">🚫 Khóa (BAN)</button>
+            <button class="purple" style="margin:0; flex:1;" onclick="adminSetBanStatus(false)">✅ Mở khóa</button>
             <button class="red" style="margin:0; flex:1;" onclick="adminDeleteUser()">Xóa người dùng</button>
           </div>
           <div id="adminBalFeedback" class="err"></div>
@@ -322,7 +424,10 @@
         <h3 style="margin-top:16px;">1. Tạo gói Key mới</h3>
         <input id="prodName" placeholder="Tên gói (VD: 1 Ngày)" />
         <input id="prodPrice" type="number" placeholder="Giá bán VNĐ (VD: 7000)" />
-        <button class="green" onclick="addProduct()">+ Thêm gói hàng</button>
+        <div style="display:flex; gap:8px;">
+          <button class="green" style="margin:0;" onclick="addProduct()">+ Thêm gói hàng</button>
+          <button class="dark" style="margin:0; width:auto; white-space:nowrap;" onclick="syncStockCountsFromKeys(true)">🔄 Đồng bộ đếm kho</button>
+        </div>
         <div id="adminProdFeedback" class="err"></div>
 
         <h3 style="margin-top:16px;">2. Nhập kho Key theo gói (mỗi dòng 1 key)</h3>
@@ -413,6 +518,9 @@
       if (btn) btn.classList.toggle("active", t === tabName);
       if (panel) panel.style.display = (t === tabName) ? "block" : "none";
     });
+    if (typeof window.onTabSwitched === "function") {
+      window.onTabSwitched(tabName);
+    }
   }
 
   function openKeyModal(productName, keyText, purchasedAtText) {
@@ -460,7 +568,8 @@
     signOut, onAuthStateChanged, updatePassword, EmailAuthProvider, reauthenticateWithCredential
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
-    getDatabase, ref, get, set, update, push, remove, runTransaction
+    getDatabase, ref, get, set, update, push, remove, runTransaction,
+    query, orderByChild, equalTo, limitToLast
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
   const firebaseConfig = {
@@ -487,8 +596,15 @@
   const PATH_USERS = "td_users";
   const PATH_PRODUCTS = "td_products";
   const PATH_KEYS = "td_keys";
+  const PATH_STOCK_COUNTS = "td_stock_counts";
   const PATH_ORDERS = "td_orders";
   const PATH_BALANCE_LOGS = "td_balance_logs";
+  const PATH_BXH_WEEKLY = "td_bxh_weekly";
+  const PATH_BXH_ALL = "td_bxh_alltime";
+
+  const CACHE_TTL_MS = 3 * 60 * 1000; // Cache 3 phút chống Quota exceeded
+  const LS_KEY_BXH_PREFIX = "ledouyn67_cache_bxh_";
+  const LS_KEY_ORDERS_PREFIX = "ledouyn67_cache_orders_";
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -500,13 +616,18 @@
   let currentDisplayName = "";
   let currentIsAdmin = false;
   let currentIsCtv = false;
+  let currentIsBanned = false;
   let currentBalance = 0;
   let currentTotalDeposited = 0;
+  let currentTotalSpent = 0;
+  let currentTotalKeys = 0;
   let productsCache = [];
   let selectedProductId = "";
   let adminKeysCache = { pkg: [], bulk: [], ctv: [] };
   let stockCounts = { pkg: {}, bulk: 0, ctv: 0 };
   let isPurchasing = false;
+  let loadedTabs = { keys: false, history: false, top: false, admin: false };
+
   function toSafeNumber(val, fallback = 0) {
     if (typeof val === "number") return Number.isFinite(val) ? Math.trunc(val) : fallback;
     if (val === null || val === undefined) return fallback;
@@ -516,6 +637,62 @@
     return Number.isFinite(parsed) ? Math.trunc(parsed) : fallback;
   }
 
+  // Tính chu kỳ tuần GMT+7 (Thứ 2 00:00:00 -> Chủ Nhật 23:59:59)
+  function getWeekInfoGMT7(offsetWeeks = 0) {
+    const GMT7_OFFSET = 7 * 60 * 60 * 1000;
+    const nowUtc = Date.now();
+    const gmt7Now = new Date(nowUtc + GMT7_OFFSET);
+    const day = gmt7Now.getUTCDay(); // 0 = CN, 1 = T2 ... 6 = T7
+    const diffToMonday = (day === 0 ? -6 : 1) - day + offsetWeeks * 7;
+
+    const monGmt7 = new Date(Date.UTC(
+      gmt7Now.getUTCFullYear(),
+      gmt7Now.getUTCMonth(),
+      gmt7Now.getUTCDate() + diffToMonday,
+      0, 0, 0, 0
+    ));
+    const sunGmt7 = new Date(monGmt7.getTime() + 7 * 24 * 60 * 60 * 1000 - 1);
+
+    const pad = (n) => String(n).padStart(2, "0");
+    const fmt = (d) => `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} ${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`;
+    const weekId = `${monGmt7.getUTCFullYear()}-${pad(monGmt7.getUTCMonth() + 1)}-${pad(monGmt7.getUTCDate())}`;
+
+    return {
+      weekId,
+      startMs: monGmt7.getTime() - GMT7_OFFSET,
+      endMs: sunGmt7.getTime() - GMT7_OFFSET,
+      label: `${fmt(monGmt7)} - ${fmt(sunGmt7)} (GMT+7)`
+    };
+  }
+
+  function readLocalCache(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || Date.now() - parsed.ts > CACHE_TTL_MS) return null;
+      return parsed.data;
+    } catch (e) { return null; }
+  }
+
+  function writeLocalCache(key, data) {
+    try {
+      localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));
+    } catch (e) {}
+  }
+
+  function invalidateBxhAndOrdersCache() {
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.startsWith(LS_KEY_BXH_PREFIX) || k.startsWith(LS_KEY_ORDERS_PREFIX)) {
+          localStorage.removeItem(k);
+        }
+      });
+    } catch (e) {}
+    loadedTabs.keys = false;
+    loadedTabs.history = false;
+    loadedTabs.top = false;
+  }
   function setBuyButtonsBusy(busy) {
     isPurchasing = busy;
     ["buySelectedPkgBtn", "buyBulkBtn", "buyCtvBtn"].forEach(function (id) {
@@ -559,6 +736,23 @@
     }
     if (!isAdmin()) { switchTab("buy"); return false; }
     return true;
+  };
+
+  window.onTabSwitched = function (tabName) {
+    if (tabName === "keys" && currentUser && !loadedTabs.keys) {
+      loadedTabs.keys = true;
+      loadUserOrders(false);
+    } else if (tabName === "history" && currentUser && !loadedTabs.history) {
+      loadedTabs.history = true;
+      loadBalanceHistory();
+    } else if (tabName === "top" && !loadedTabs.top) {
+      loadedTabs.top = true;
+      loadLeaderboard(false);
+    } else if (tabName === "admin" && isAdmin() && !loadedTabs.admin) {
+      loadedTabs.admin = true;
+      loadAdminUsersLists();
+      loadAdminKeys();
+    }
   };
 
   function toAuthEmail(rawInput) {
@@ -650,7 +844,8 @@
       const isRoot = (email === ROOT_ADMIN_EMAIL);
       await set(ref(db, PATH_USERS + "/" + cred.user.uid), {
         uid: cred.user.uid, username: username, email: email,
-        balance: 0, totalDeposited: 0, isAdmin: isRoot, isCtv: false, createdAt: Date.now()
+        balance: 0, totalDeposited: 0, totalSpent: 0, totalKeys: 0,
+        isAdmin: isRoot, isCtv: false, isBanned: false, createdAt: Date.now()
       });
       await signOut(secondaryAuth);
       document.getElementById("newAccUserInput").value = "";
@@ -661,7 +856,6 @@
       let msg = e.message || "Tạo tài khoản thất bại.";
       if (e.code === "auth/email-already-in-use") msg = "Tên tài khoản này đã tồn tại!";
       else if (e.code === "auth/weak-password") msg = "Mật khẩu quá yếu (tối thiểu 6 ký tự).";
-      else if (e.code === "auth/operation-not-allowed") msg = "Chưa bật Email/Password trong Firebase Authentication!";
       showErr("Lỗi tạo tài khoản: " + msg, "adminCreateAccFeedback");
     }
   };
@@ -671,14 +865,11 @@
     const rawUser = document.getElementById("emailInput").value.trim();
     const pass = document.getElementById("passInput").value;
     const email = toAuthEmail(rawUser);
-
     if (!email || !pass) return showErr("Vui lòng nhập tài khoản và mật khẩu.", "authFeedback");
     try {
       await signInWithEmailAndPassword(auth, email, pass);
     } catch (e) {
-      let msg = "Sai tài khoản hoặc mật khẩu!";
-      if (e.code === "auth/operation-not-allowed") msg = "Chưa bật Email/Password trong Firebase Authentication!";
-      showErr(msg, "authFeedback");
+      showErr("Sai tài khoản hoặc mật khẩu!", "authFeedback");
     }
   };
 
@@ -708,20 +899,27 @@
       const username = getCleanUsername("", user.email);
       await set(userRef, {
         uid: user.uid, username: username, email: user.email,
-        balance: 0, totalDeposited: 0, isAdmin: isRoot, isCtv: false, createdAt: Date.now()
+        balance: 0, totalDeposited: 0, totalSpent: 0, totalKeys: 0,
+        isAdmin: isRoot, isCtv: false, isBanned: false, createdAt: Date.now()
       });
       currentDisplayName = username;
       currentIsAdmin = isRoot;
       currentIsCtv = false;
+      currentIsBanned = false;
       currentBalance = 0;
       currentTotalDeposited = 0;
+      currentTotalSpent = 0;
+      currentTotalKeys = 0;
     } else {
       const data = snap.val();
       currentDisplayName = data.username || getCleanUsername("", user.email);
       currentIsAdmin = Boolean(data.isAdmin || isRoot);
       currentIsCtv = Boolean(data.isCtv);
+      currentIsBanned = Boolean(data.isBanned);
       currentBalance = toSafeNumber(data.balance, 0);
       currentTotalDeposited = toSafeNumber(data.totalDeposited, 0);
+      currentTotalSpent = toSafeNumber(data.totalSpent, 0);
+      currentTotalKeys = toSafeNumber(data.totalKeys, 0);
       if (isRoot && !data.isAdmin) await update(userRef, { isAdmin: true });
     }
 
@@ -740,18 +938,23 @@
     }
 
     document.getElementById("profileCtvBadge").style.display = canBuyCtv() ? "inline-block" : "none";
+    document.getElementById("profileBanBadge").style.display = currentIsBanned ? "inline-block" : "none";
     document.getElementById("statBalance").textContent = formatMoney(currentBalance);
+    document.getElementById("statTotalSpent").textContent = formatMoney(currentTotalSpent);
+    document.getElementById("statTotalKeys").textContent = String(currentTotalKeys);
     document.getElementById("statTotalDeposited").textContent = formatMoney(currentTotalDeposited);
   }
 
   function resetGuestUI() {
-    currentUser = null; currentDisplayName = ""; currentIsAdmin = false; currentIsCtv = false;
-    currentBalance = 0; currentTotalDeposited = 0;
+    currentUser = null; currentDisplayName = ""; currentIsAdmin = false; currentIsCtv = false; currentIsBanned = false;
+    currentBalance = 0; currentTotalDeposited = 0; currentTotalSpent = 0; currentTotalKeys = 0;
+    loadedTabs = { keys: false, history: false, top: false, admin: false };
     document.getElementById("authBox").style.display = "block";
     document.getElementById("profileDisplayName").textContent = "Khách";
     document.getElementById("avatarCircle").textContent = "L";
     document.getElementById("profileRoleBadge").textContent = "Chưa đăng nhập";
     document.getElementById("profileCtvBadge").style.display = "none";
+    document.getElementById("profileBanBadge").style.display = "none";
     document.getElementById("profileEmailSub").textContent = "ADMIN LÀ LEDOUYN67 • Xem gói key tự do • Đăng nhập để mua hoặc quản lý";
     document.getElementById("tabBtn_admin").style.display = "none";
     document.getElementById("statBalance").textContent = "0đ";
@@ -763,33 +966,56 @@
     switchTab("buy");
   }
 
-  async function loadProductsAndStocks() {
-    const prodSnap = await get(ref(db, PATH_PRODUCTS));
-    productsCache = snapToArray(prodSnap);
-    productsCache.sort(function (a, b) { return toSafeNumber(a.price, 0) - toSafeNumber(b.price, 0); });
-
+  // Đồng bộ số đếm từ td_keys sang td_stock_counts (chỉ chạy khi chưa có node đếm hoặc admin bấm đồng bộ)
+  window.syncStockCountsFromKeys = async function (showAlert = false) {
     const keysSnap = await get(ref(db, PATH_KEYS));
     const allKeys = snapToArray(keysSnap);
-    stockCounts = { pkg: {}, bulk: 0, ctv: 0 };
+    const counts = { pkg: {}, bulk: 0, ctv: 0, updatedAt: Date.now() };
     const now = Date.now();
 
     allKeys.forEach(function (k) {
       if (k.sold) return;
       const createdMs = getTimestampMs(k.createdAt);
       if (createdMs && (now - createdMs > KEY_TTL_MS)) return;
-      if (k.productId === BULK_PRODUCT_ID) stockCounts.bulk++;
-      else if (k.productId === CTV_PRODUCT_ID) stockCounts.ctv++;
-      else stockCounts.pkg[k.productId] = (stockCounts.pkg[k.productId] || 0) + 1;
+      if (k.productId === BULK_PRODUCT_ID) counts.bulk++;
+      else if (k.productId === CTV_PRODUCT_ID) counts.ctv++;
+      else counts.pkg[k.productId] = (counts.pkg[k.productId] || 0) + 1;
     });
 
-    document.getElementById("bulkStockBadge").textContent = "Kho sỉ: " + stockCounts.bulk + " key";
-    document.getElementById("ctvStockBadge").textContent = "Kho CTV: " + stockCounts.ctv + " key";
+    await set(ref(db, PATH_STOCK_COUNTS), counts);
+    stockCounts = { pkg: counts.pkg || {}, bulk: counts.bulk || 0, ctv: counts.ctv || 0 };
+    updateStockBadgesUI();
+    if (showAlert) alert("Đã đồng bộ lại bộ đếm kho thành công!");
+  };
+
+  function updateStockBadgesUI() {
+    document.getElementById("bulkStockBadge").textContent = "Kho sỉ: " + (stockCounts.bulk || 0) + " key";
+    document.getElementById("ctvStockBadge").textContent = "Kho CTV: " + (stockCounts.ctv || 0) + " key";
     if (document.getElementById("adminBulkStockText")) {
-      document.getElementById("adminBulkStockText").textContent = stockCounts.bulk + " key";
-      document.getElementById("adminCtvStockText").textContent = stockCounts.ctv + " key";
+      document.getElementById("adminBulkStockText").textContent = (stockCounts.bulk || 0) + " key";
+      document.getElementById("adminCtvStockText").textContent = (stockCounts.ctv || 0) + " key";
     }
     renderProductGrid();
     renderAdminProductSelect();
+  }
+
+  // Chỉ đọc gói hàng + node đếm siêu nhẹ td_stock_counts (không tải cả kho td_keys)
+  async function loadProductsAndStocks() {
+    const [prodSnap, countSnap] = await Promise.all([
+      get(ref(db, PATH_PRODUCTS)),
+      get(ref(db, PATH_STOCK_COUNTS))
+    ]);
+
+    productsCache = snapToArray(prodSnap);
+    productsCache.sort(function (a, b) { return toSafeNumber(a.price, 0) - toSafeNumber(b.price, 0); });
+
+    if (!countSnap.exists()) {
+      await syncStockCountsFromKeys(false);
+    } else {
+      const val = countSnap.val() || {};
+      stockCounts = { pkg: val.pkg || {}, bulk: toSafeNumber(val.bulk, 0), ctv: toSafeNumber(val.ctv, 0) };
+      updateStockBadgesUI();
+    }
   }
   function renderProductGrid() {
     const grid = document.getElementById("pkgGridContainer");
@@ -838,10 +1064,44 @@
     document.getElementById("ctvCalcText").textContent = formatMoney(qty * CTV_UNIT_PRICE);
   };
 
+  function adjustStockCount(productId, delta) {
+    let path = "";
+    if (productId === BULK_PRODUCT_ID) path = PATH_STOCK_COUNTS + "/bulk";
+    else if (productId === CTV_PRODUCT_ID) path = PATH_STOCK_COUNTS + "/ctv";
+    else path = PATH_STOCK_COUNTS + "/pkg/" + productId;
+
+    return runTransaction(ref(db, path), function (cur) {
+      return Math.max(0, toSafeNumber(cur, 0) + delta);
+    });
+  }
+
+  async function recordLeaderboardProgress(uid, username, isBanned, totalCost, qty) {
+    const weekInfo = getWeekInfoGMT7(0);
+    const paths = [
+      `${PATH_BXH_WEEKLY}/${weekInfo.weekId}/${uid}`,
+      `${PATH_BXH_ALL}/${uid}`
+    ];
+    for (const p of paths) {
+      await runTransaction(ref(db, p), function (cur) {
+        const prev = cur || { uid, username, total: 0, count: 0, keys: 0, isBanned: Boolean(isBanned) };
+        return {
+          uid,
+          username,
+          total: toSafeNumber(prev.total, 0) + totalCost,
+          count: toSafeNumber(prev.count, 0) + 1,
+          keys: toSafeNumber(prev.keys, 0) + qty,
+          isBanned: Boolean(isBanned),
+          updatedAt: Date.now()
+        };
+      });
+    }
+  }
+
   async function executePurchase({ productId, productName, unitPrice, qty, feedbackId }) {
     if (isPurchasing) return;
     clearInlineFeedbacks();
     if (!requireLoginAction(feedbackId, "Vui lòng đăng nhập để mua key!")) return;
+    if (currentIsBanned) return showErr("Tài khoản của bạn đang bị khóa (BAN), không thể giao dịch.", feedbackId);
 
     const safeQty = toSafeNumber(qty, 0);
     const safeUnitPrice = toSafeNumber(unitPrice, 0);
@@ -861,14 +1121,18 @@
         return showErr("Số dư không đủ (" + formatMoney(latestBalance) + " / " + formatMoney(totalCost) + ").", feedbackId);
       }
 
-      const keysSnap = await get(ref(db, PATH_KEYS));
+      // Chỉ query đúng các key thuộc productId đang mua thay vì tải toàn bộ kho td_keys
+      const pkgKeysQuery = query(ref(db, PATH_KEYS), orderByChild("productId"), equalTo(productId));
+      const keysSnap = await get(pkgKeysQuery);
       const now = Date.now();
       const availableItems = snapToArray(keysSnap).filter(function (k) {
-        if (k.sold || k.productId !== productId) return false;
+        if (k.sold) return false;
         const createdMs = getTimestampMs(k.createdAt);
         return !createdMs || (now - createdMs <= KEY_TTL_MS);
       });
+
       if (availableItems.length < safeQty) {
+        await adjustStockCount(productId, availableItems.length - (stockCounts.pkg[productId] || 0));
         return showErr("Kho không đủ hàng (chỉ còn " + availableItems.length + " key).", feedbackId);
       }
 
@@ -889,15 +1153,29 @@
         return showErr("Số dư không đủ hoặc giao dịch bị gián đoạn, vui lòng thử lại.", feedbackId);
       }
 
+      // Đánh dấu đã bán trên các key được chọn (multi-path update 1 lần thay vì lặp N lần)
+      const soldUpdates = {};
+      const soldAtMs = Date.now();
       for (const item of pickedItems) {
-        await update(ref(db, PATH_KEYS + "/" + item.id), {
-          sold: true, soldTo: currentUser.uid, soldAt: Date.now()
-        });
+        soldUpdates[PATH_KEYS + "/" + item.id + "/sold"] = true;
+        soldUpdates[PATH_KEYS + "/" + item.id + "/soldTo"] = currentUser.uid;
+        soldUpdates[PATH_KEYS + "/" + item.id + "/soldAt"] = soldAtMs;
       }
+      await update(ref(db), soldUpdates);
+
+      // Giảm đếm tồn kho & cập nhật thống kê cá nhân + BXH Tuần
+      await adjustStockCount(productId, -safeQty);
+      await runTransaction(ref(db, PATH_USERS + "/" + currentUser.uid), function (u) {
+        if (!u) return u;
+        u.totalSpent = toSafeNumber(u.totalSpent, 0) + totalCost;
+        u.totalKeys = toSafeNumber(u.totalKeys, 0) + safeQty;
+        return u;
+      });
+      await recordLeaderboardProgress(currentUser.uid, currentDisplayName, currentIsBanned, totalCost, safeQty);
 
       const joinedKeys = pickedCodes.join("\n");
       const nowMs = Date.now();
-      await push(ref(db, PATH_ORDERS), {
+      await push(ref(db, PATH_ORDERS + "/" + currentUser.uid), {
         uid: currentUser.uid, username: currentDisplayName, productId: productId,
         productName: productName, qty: safeQty, totalPrice: totalCost, keysText: joinedKeys, createdAt: nowMs
       });
@@ -905,8 +1183,10 @@
         uid: currentUser.uid, amount: -totalCost, reason: "Mua " + safeQty + " key (" + productName + ")", createdAt: nowMs
       });
 
+      invalidateBxhAndOrdersCache();
       openKeyModal(productName + " (x" + safeQty + ")", joinedKeys, new Date(nowMs).toLocaleString("vi-VN"));
-      await refreshAllData();
+      await loadUserProfile(currentUser);
+      await loadProductsAndStocks();
     } catch (e) {
       showErr("Giao dịch thất bại: " + e.message, feedbackId);
     } finally {
@@ -932,54 +1212,140 @@
     if (qty < 1) return showErr("Vui lòng nhập số lượng hợp lệ.", "ctvBuyFeedback");
     await executePurchase({ productId: CTV_PRODUCT_ID, productName: "Key CTV (330đ)", unitPrice: CTV_UNIT_PRICE, qty: qty, feedbackId: "ctvBuyFeedback" });
   };
+  // Tải danh sách key của riêng user (tối đa 40 đơn gần nhất + cache 3 phút)
+  async function loadUserOrders(forceRefresh = false) {
+    if (!currentUser) return;
+    const cacheKey = LS_KEY_ORDERS_PREFIX + currentUser.uid;
+    let myOrders = !forceRefresh ? readLocalCache(cacheKey) : null;
 
-  async function loadUserOrdersAndStats() {
-    const ordSnap = await get(ref(db, PATH_ORDERS));
-    const allOrders = snapToArray(ordSnap);
-    const myOrders = [];
-    const userTotals = {};
-    let mySpent = 0, myKeys = 0;
-
-    allOrders.forEach(function (o) {
-      const uname = o.username || "Ẩn danh";
-      const q = toSafeNumber(o.qty, 1);
-      const spent = toSafeNumber(o.totalPrice, 0);
-      if (!userTotals[uname]) userTotals[uname] = { username: uname, totalKeys: 0, totalSpent: 0 };
-      userTotals[uname].totalKeys += q;
-      userTotals[uname].totalSpent += spent;
-      if (currentUser && o.uid === currentUser.uid) {
-        myOrders.push(o);
-        mySpent += spent; myKeys += q;
-      }
-    });
-
-    if (currentUser) {
-      document.getElementById("statTotalSpent").textContent = formatMoney(mySpent);
-      document.getElementById("statTotalKeys").textContent = String(myKeys);
+    if (!myOrders) {
+      const ordQuery = query(ref(db, PATH_ORDERS + "/" + currentUser.uid), limitToLast(40));
+      const ordSnap = await get(ordQuery);
+      myOrders = snapToArray(ordSnap);
       myOrders.sort(function (a, b) { return (getTimestampMs(b.createdAt) || 0) - (getTimestampMs(a.createdAt) || 0); });
-      const ordersEl = document.getElementById("ordersList");
-      ordersEl.innerHTML = !myOrders.length ? "<div style='color:#94a3b8; font-size:13px;'>Bạn chưa mua key nào.</div>" : myOrders.map(function (o) {
-        const encoded = encodeURIComponent(o.keysText || "");
-        return `<div class="item"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><b>${escapeHtml(o.productName)} (x${o.qty})</b><span style="color:#38bdf8; font-weight:700;">${formatMoney(o.totalPrice)}</span></div><div style="font-size:11.5px; color:#94a3b8; margin-top:2px;">${formatDateTime(o.createdAt)}</div><div class="key-box">${escapeHtml(o.keysText)}</div><button class="dark" style="margin-top:8px; padding:7px;" onclick="copyOrderKey('${encoded}')">📋 Copy Key</button></div>`;
-      }).join("");
+      writeLocalCache(cacheKey, myOrders);
     }
 
-    const rankArr = Object.values(userTotals).sort(function (a, b) { return b.totalSpent - a.totalSpent; }).slice(0, 15);
-    const lbEl = document.getElementById("leaderboardList");
-    lbEl.innerHTML = !rankArr.length ? "<div style='color:#94a3b8; font-size:13px;'>Chưa có dữ liệu đua top.</div>" : rankArr.map(function (u, idx) {
-      const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : ("#" + (idx + 1));
-      return `<div class="rank-row"><div><span style="margin-right:6px;">${medal}</span><span class="rank-buyer">${escapeHtml(u.username)}</span></div><div style="text-align:right;"><div style="color:#facc15; font-weight:800;">${formatMoney(u.totalSpent)}</div><div style="font-size:11px; color:#94a3b8;">${u.totalKeys} key</div></div></div>`;
+    const ordersEl = document.getElementById("ordersList");
+    ordersEl.innerHTML = !myOrders.length ? "<div style='color:#94a3b8; font-size:13px;'>Bạn chưa mua key nào.</div>" : myOrders.map(function (o) {
+      const encoded = encodeURIComponent(o.keysText || "");
+      return `<div class="item"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><b>${escapeHtml(o.productName)} (x${o.qty})</b><span style="color:#38bdf8; font-weight:700;">${formatMoney(o.totalPrice)}</span></div><div style="font-size:11.5px; color:#94a3b8; margin-top:2px;">${formatDateTime(o.createdAt)}</div><div class="key-box">${escapeHtml(o.keysText)}</div><button class="dark" style="margin-top:8px; padding:7px;" onclick="copyOrderKey('${encoded}')">📋 Copy Key</button></div>`;
     }).join("");
   }
+
+  window.forceRefreshUserOrders = function () { loadUserOrders(true); };
+
   async function loadBalanceHistory() {
     if (!currentUser) return;
-    const snap = await get(ref(db, PATH_BALANCE_LOGS + "/" + currentUser.uid));
+    const snap = await get(query(ref(db, PATH_BALANCE_LOGS + "/" + currentUser.uid), limitToLast(40)));
     const logs = snapToArray(snap);
     logs.sort(function (a, b) { return (getTimestampMs(b.createdAt) || 0) - (getTimestampMs(a.createdAt) || 0); });
     const el = document.getElementById("balanceHistoryList");
     el.innerHTML = !logs.length ? "<div style='color:#94a3b8; font-size:13px;'>Chưa có biến động số dư.</div>" : logs.map(function (l) {
       const amt = toSafeNumber(l.amount, 0);
       return `<div class="item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><div><div style="font-size:13px; font-weight:700;">${escapeHtml(l.reason)}</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">${formatDateTime(l.createdAt)}</div></div><div style="color:${amt >= 0 ? "#4ade80" : "#fb7185"}; font-weight:800; white-space:nowrap;">${amt >= 0 ? "+" : ""}${formatMoney(amt)}</div></div>`;
+    }).join("");
+  }
+
+  window.forceRefreshBalanceLogs = function () { loadBalanceHistory(); };
+
+  // BXH Đua Top tự động reset theo tuần (Thứ 2 - Chủ Nhật GMT+7) + Cache 3 phút
+  async function loadLeaderboard(forceRefresh = false) {
+    const cycleSelect = document.getElementById("bxhCycleSelect");
+    const cycle = cycleSelect ? cycleSelect.value : "this_week";
+    const cycleTextEl = document.getElementById("bxhCycleText");
+
+    let dbPath = "";
+    let cacheKey = "";
+
+    if (cycle === "this_week" || cycle === "last_week") {
+      const info = getWeekInfoGMT7(cycle === "this_week" ? 0 : -1);
+      if (cycleTextEl) cycleTextEl.textContent = "Chu kỳ tính: " + info.label;
+      dbPath = `${PATH_BXH_WEEKLY}/${info.weekId}`;
+      cacheKey = `${LS_KEY_BXH_PREFIX}${info.weekId}`;
+    } else {
+      if (cycleTextEl) cycleTextEl.textContent = "Chu kỳ tính: Toàn thời gian (GMT+7)";
+      dbPath = PATH_BXH_ALL;
+      cacheKey = `${LS_KEY_BXH_PREFIX}all_time`;
+    }
+
+    let rankedList = !forceRefresh ? readLocalCache(cacheKey) : null;
+    if (!rankedList) {
+      const snap = await get(query(ref(db, dbPath), orderByChild("total"), limitToLast(30)));
+      const arr = snapToArray(snap);
+      arr.sort(function (a, b) { return toSafeNumber(b.total, 0) - toSafeNumber(a.total, 0); });
+      rankedList = arr;
+      writeLocalCache(cacheKey, rankedList);
+    }
+
+    renderLeaderboardUI(rankedList);
+  }
+
+  window.onChangeBxhCycle = function () { loadLeaderboard(false); };
+  window.forceRefreshLeaderboard = function () { loadLeaderboard(true); };
+  function renderLeaderboardUI(list) {
+    // 1. Thẻ Thứ Hạng Của Bạn
+    const myIndex = currentUser
+      ? list.findIndex(function (u) { return u.uid === currentUser.uid || u.id === currentUser.uid; })
+      : -1;
+
+    if (myIndex !== -1) {
+      const me = list[myIndex];
+      document.getElementById("bxhMyRank").textContent = "Hạng #" + (myIndex + 1);
+      document.getElementById("bxhMyTotal").textContent = formatMoney(me.total);
+      document.getElementById("bxhMyCount").textContent = `${toSafeNumber(me.count, 0)} lần (${toSafeNumber(me.keys, 0)} key)`;
+    } else {
+      document.getElementById("bxhMyRank").textContent = currentUser ? "Chưa có hạng" : "Chưa đăng nhập";
+      document.getElementById("bxhMyTotal").textContent = "0đ";
+      document.getElementById("bxhMyCount").textContent = "0 lần (0 key)";
+    }
+
+    // 2. Top 3 Vàng / Bạc / Đồng
+    const topConfigs = [
+      { cls: "top-1", medal: "🥇", label: "TOP 1 VÀNG" },
+      { cls: "top-2", medal: "🥈", label: "TOP 2 BẠC" },
+      { cls: "top-3", medal: "🥉", label: "TOP 3 ĐỒNG" }
+    ];
+
+    let top3Html = "";
+    for (let i = 0; i < 3; i++) {
+      const u = list[i];
+      if (!u) break;
+      const cfg = topConfigs[i];
+      top3Html += `
+        <div class="top-card ${cfg.cls}">
+          <div class="top-medal">${cfg.medal}</div>
+          <div class="top-pill">${cfg.label}</div>
+          <div class="top-username">@${escapeHtml(u.username || "Ẩn danh")}</div>
+          <div class="top-amount">${formatMoney(u.total)}</div>
+          <div class="top-sub">${toSafeNumber(u.count, 0)} lần giao dịch • ${toSafeNumber(u.keys, 0)} key</div>
+        </div>
+      `;
+    }
+    document.getElementById("bxhTop3Container").innerHTML = top3Html;
+
+    // 3. Bảng chi tiết
+    const detailEl = document.getElementById("bxhDetailList");
+    if (!list.length) {
+      detailEl.innerHTML = "<div style='padding:16px; text-align:center; color:#94a3b8; font-size:13px;'>Chưa có dữ liệu đua top kỳ này.</div>";
+      return;
+    }
+
+    detailEl.innerHTML = list.map(function (u, idx) {
+      const rank = idx + 1;
+      const isMe = currentUser && (u.uid === currentUser.uid || u.id === currentUser.uid);
+      const medal = rank === 1 ? "🥇 " : rank === 2 ? "🥈 " : rank === 3 ? "🥉 " : "";
+      const rankCls = rank <= 3 ? `rank-${rank}` : "";
+      const moneyCls = rank <= 3 ? `money-top${rank}` : "";
+      const banTag = u.isBanned ? `<span class="ban-tag">BAN</span>` : "";
+
+      return `
+        <div class="detail-row ${isMe ? "is-me" : ""}">
+          <div class="rank-col ${rankCls}">${medal}#${rank}</div>
+          <div class="user-col">@${escapeHtml(u.username || "Ẩn danh")} ${banTag}</div>
+          <div class="money-col ${moneyCls}">${formatMoney(u.total)}</div>
+        </div>
+      `;
     }).join("");
   }
 
@@ -1029,6 +1395,20 @@
     await loadAdminUsersLists();
   };
 
+  window.adminSetBanStatus = async function (banned) {
+    if (!isAdmin()) return; clearInlineFeedbacks();
+    const userObj = await findUserDocByIdentifier(document.getElementById("targetUserInput").value);
+    if (!userObj) return showErr("Không tìm thấy người dùng.", "adminBalFeedback");
+    if (banned && userObj.data.email === ROOT_ADMIN_EMAIL) return showErr("Không thể BAN Admin gốc!", "adminBalFeedback");
+    await update(ref(db, userObj.path), { isBanned: banned });
+    const weekId = getWeekInfoGMT7(0).weekId;
+    await update(ref(db), {
+      [`${PATH_BXH_WEEKLY}/${weekId}/${userObj.id}/isBanned`]: banned,
+      [`${PATH_BXH_ALL}/${userObj.id}/isBanned`]: banned
+    });
+    invalidateBxhAndOrdersCache();
+    showMsg((banned ? "Đã khóa (BAN) " : "Đã mở khóa ") + (userObj.data.username || userObj.data.email), "adminBalFeedback");
+  };
   window.adminAddBalance = async function () {
     if (!isAdmin()) return; clearInlineFeedbacks();
     const amount = toSafeNumber(document.getElementById("addAmountInput").value, 0);
@@ -1043,7 +1423,7 @@
       uid: userObj.id, amount: amount, reason: "Admin cộng số dư", createdAt: Date.now()
     });
     showMsg("Đã cộng " + formatMoney(amount) + " cho " + (userObj.data.username || userObj.data.email), "adminBalFeedback");
-    await refreshAllData();
+    if (currentUser && userObj.id === currentUser.uid) await loadUserProfile(currentUser);
   };
 
   window.adminResetBalance = async function () {
@@ -1056,7 +1436,7 @@
       uid: userObj.id, amount: -prevBal, reason: "Admin đặt lại số dư về 0đ", createdAt: Date.now()
     });
     showMsg("Đã đặt số dư của " + (userObj.data.username || userObj.data.email) + " về 0đ.", "adminBalFeedback");
-    await refreshAllData();
+    if (currentUser && userObj.id === currentUser.uid) await loadUserProfile(currentUser);
   };
 
   window.adminDeleteUser = async function () {
@@ -1094,6 +1474,7 @@
     const pid = document.getElementById("keyProdSelect").value;
     if (!pid || !confirm("Xóa gói hàng đang chọn?")) return;
     await remove(ref(db, PATH_PRODUCTS + "/" + pid));
+    await remove(ref(db, PATH_STOCK_COUNTS + "/pkg/" + pid));
     await loadProductsAndStocks(); await loadAdminKeys();
   };
 
@@ -1102,9 +1483,15 @@
     const lines = formatKeysOnePerLine(rawText).split("\n").filter(Boolean);
     if (!lines.length) return showErr("Vui lòng nhập ít nhất 1 key.", feedbackId);
     const nowMs = Date.now();
+    const batchUpdates = {};
     for (const code of lines) {
-      await push(ref(db, PATH_KEYS), { productId: productId, code: code, sold: false, createdAt: nowMs });
+      const newKeyRef = push(ref(db, PATH_KEYS));
+      batchUpdates[PATH_KEYS + "/" + newKeyRef.key] = {
+        productId: productId, code: code, sold: false, createdAt: nowMs
+      };
     }
+    await update(ref(db), batchUpdates);
+    await adjustStockCount(productId, lines.length);
     document.getElementById(textareaId).value = "";
     showMsg("Đã nhập thành công " + lines.length + " key vào kho!", feedbackId);
     await loadProductsAndStocks(); await loadAdminKeys();
@@ -1125,11 +1512,10 @@
   window.loadAdminKeys = async function () {
     if (!isAdmin()) return;
     const selectedPkgId = document.getElementById("keyProdSelect") ? document.getElementById("keyProdSelect").value : "";
-    const snap = await get(ref(db, PATH_KEYS));
-    const allKeys = snapToArray(snap);
+    const snap = await get(query(ref(db, PATH_KEYS), orderByChild("sold"), equalTo(false)));
+    const allUnsold = snapToArray(snap);
     adminKeysCache = { pkg: [], bulk: [], ctv: [] };
-    allKeys.forEach(function (k) {
-      if (k.sold) return;
+    allUnsold.forEach(function (k) {
       if (k.productId === BULK_PRODUCT_ID) adminKeysCache.bulk.push(k);
       else if (k.productId === CTV_PRODUCT_ID) adminKeysCache.ctv.push(k);
       else if (k.productId === selectedPkgId) adminKeysCache.pkg.push(k);
@@ -1153,21 +1539,27 @@
     const checked = Array.from(document.querySelectorAll(".key-chk-" + type + ":checked"));
     if (!checked.length) return alert("Chưa chọn key nào để xóa.");
     if (!confirm("Xóa " + checked.length + " key đã chọn?")) return;
-    for (const cb of checked) await remove(ref(db, PATH_KEYS + "/" + cb.value));
+
+    const delUpdates = {};
+    for (const cb of checked) delUpdates[PATH_KEYS + "/" + cb.value] = null;
+    await update(ref(db), delUpdates);
+
+    const pid = type === "bulk" ? BULK_PRODUCT_ID : type === "ctv" ? CTV_PRODUCT_ID : document.getElementById("keyProdSelect").value;
+    if (pid) await adjustStockCount(pid, -checked.length);
+
     await loadProductsAndStocks(); await loadAdminKeys();
   };
 
-  async function refreshAllData() {
-    if (currentUser) await loadUserProfile(currentUser);
-    await loadProductsAndStocks();
-    await loadUserOrdersAndStats();
-    if (currentUser) await loadBalanceHistory();
-    if (isAdmin()) { await loadAdminUsersLists(); await loadAdminKeys(); }
-  }
-
   onAuthStateChanged(auth, async function (user) {
-    if (user) { currentUser = user; await refreshAllData(); }
-    else { resetGuestUI(); await loadProductsAndStocks(); await loadUserOrdersAndStats(); }
+    if (user) {
+      currentUser = user;
+      loadedTabs = { keys: false, history: false, top: false, admin: false };
+      await loadUserProfile(user);
+      await loadProductsAndStocks();
+    } else {
+      resetGuestUI();
+      await loadProductsAndStocks();
+    }
   });
 </script>
 </body>
